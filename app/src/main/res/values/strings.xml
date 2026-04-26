@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name" translatable="false">MyPlacesApp</string>
+    <string name="map_ratio" translatable="false">H,1:1</string>
+    <string name="btCreatePlaceDescription">Nueva Ubicación</string>
+    <string name="txtItemTitulo">Ubicación</string>
+    <string name="btnItemFav">Marcar Favorito</string>
+    <string name="btnItemDelete">Eliminar</string>
+    <string name="fragmentDeleteTitle">Eliminar Ubicación</string>
+    <string name="fragmentDeleteText">¿Estás seguro de que deseas eliminar la ubicación </string>
+    <string name="btFragmentCancel">Cancelar</string>
+    <string name="btFragmentDelete">Borrar</string>
+    <string name="txtActivityTitleDetail">Detalles de la Ubicación</string>
+    <string name="txtTituloUbicacion">Título de la ubicación</string>
+    <string name="txtDescripcionUbicacion">Descripción</string>
+    <string name="btDesplegarMapa">Desplegar Mapa</string>
+    <string name="btOcultarMapa">Ocultar Mapa</string>
+    <string name="btUbicacionActual">Mi Ubicación</string>
+    <string name="btActulizarUbicacionDetail">Actualizar Ubicación</string>
+    <string name="btGuardarDetail">Guardar Cambios</string>
+    <string name="txtActivityTitleCreate">Crear Nueva Ubicación</string>
+    <string name="btMarcarUbicacionCreate">Marcar Ubicación</string>
+    <string name="btGuardarCreate">Guardar</string>
+    <string name="ordenAlfabetico">Orden (A-Z)</string>
+    <string name="lanzarNotificacion">Programar Recordatorio</string>
+    <string name="filtrarFavs">Filtrar favoritos</string>
+    <string name="cargarUbicaciones">Cargar Ubicaciones de Prueba</string>
+    <string name="tituloNotificacion" translatable="false">MyPlaces App</string>
+    <string name="cuerpoNotificacion">¡Recuerda mantener tus ubicaciones al día para poder llegar a donde te propongas!</string>
+    <string name="cargaDatosMock">¡Ubicaciones de prueba generadas con éxito!</string>
+    <string name="ultimaActualizacion">Última actualización</string>
+
+
+    <dimen name="margin_fragment_buttons">80dp</dimen>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <menu xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+        <item
+            android:id="@+id/filtrarFavs"
+            android:title="@string/filtrarFavs"
+            android:icon="@drawable/ic_no_fav"
+            app:showAsAction="ifRoom" />
+
+        <item
+            android:id="@+id/lanzarNotificacion"
+            android:title="@string/lanzarNotificacion"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/ordenAlfabetico"
+            android:title="@string/ordenAlfabetico"
+            android:icon="@drawable/ic_order_filter"
+            app:showAsAction="ifRoom" />
+
+        <item
+            android:id="@+id/cargarUbicaciones"
+            android:title="@string/cargarUbicaciones"
+            app:showAsAction="never" />
+        <item
+            android:id="@+id/ultimaActualizacion"
+            android:title="@string/ultimaActualizacion"
+            app:showAsAction="never" />
+    </menu>
+

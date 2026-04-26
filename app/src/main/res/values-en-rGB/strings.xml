@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btCreatePlaceDescription">New Location</string>
+    <string name="txtItemTitulo">Location</string>
+    <string name="btnItemFav">Mark as Favorite</string>
+    <string name="btnItemDelete">Delete</string>
+    <string name="fragmentDeleteTitle">Delete Location</string>
+    <string name="fragmentDeleteText">"Are you sure you want to delete the location "</string>
+    <string name="btFragmentCancel">Cancel</string>
+    <string name="btFragmentDelete">Delete</string>
+    <string name="txtActivityTitleDetail">Location Details</string>
+    <string name="txtTituloUbicacion">Location title</string>
+    <string name="txtDescripcionUbicacion">Description</string>
+    <string name="btDesplegarMapa">Display Map</string>
+    <string name="btOcultarMapa">Hide Map</string>
+    <string name="btUbicacionActual">My Location</string>
+    <string name="btActulizarUbicacionDetail">Update Location</string>
+    <string name="btGuardarDetail">Save Changes</string>
+    <string name="txtActivityTitleCreate">Create New Location</string>
+    <string name="btMarcarUbicacionCreate">Mark Location</string>
+    <string name="btGuardarCreate">Save</string>
+    <string name="ordenAlfabetico">Order (A-Z)</string>
+    <string name="lanzarNotificacion">Schedule Reminder</string>
+    <string name="filtrarFavs">Filter favorites</string>
+    <string name="cargarUbicaciones">Load Test Locations</string>
+    <string name="cuerpoNotificacion">Remember to keep your locations up to date so you can get where you want to go!</string>
+    <string name="cargaDatosMock">Test Locations successfully generated!</string>
+    <string name="ultimaActualizacion">Last update</string>
+
+    <dimen name="margin_fragment_buttons">80dp</dimen>
+</resources>

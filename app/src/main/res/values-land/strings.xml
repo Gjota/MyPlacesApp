@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_ratio" translatable="false">H,21:9</string>
+    <dimen name="margin_fragment_buttons">230dp</dimen>
+</resources>
