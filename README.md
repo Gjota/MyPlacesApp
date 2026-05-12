@@ -90,8 +90,8 @@ All requested at runtime.
 
 ## What I'd change if I rebuilt it today
 
-- **Migrate to Kotlin.** I used Java because it's the language I learned the fundamentals with and what the course expected. Kotlin is the de facto standard for Android today — Google has been Kotlin-first since 2019, new libraries document Kotlin examples first, and most Android job listings ask for it explicitly. For a project meant to evolve, Java is increasingly the wrong default.
-- **Add real unit tests.** The project currently only has the `ExampleUnitTest` and `ExampleInstrumentedTest` files that Android Studio generates by default — placeholders, not actual tests. The natural places to start would be the DAO and the filter logic in the repository, both of which are well isolated and easy to test in memory.
+- **Migrate to Kotlin.** I used Java because it's the language I learned the fundamentals with and what the course expected. Kotlin is the de facto standard for Android today. Google has been Kotlin-first since 2019, new libraries document Kotlin examples first, and most Android job listings ask for it explicitly. For a project meant to evolve, Java is increasingly the wrong default.
+- **Add real unit tests.** The project currently only has the `ExampleUnitTest` and `ExampleInstrumentedTest` files that Android Studio generates by default placeholders, not actual tests. The natural places to start would be the DAO and the filter logic in the repository, both of which are well isolated and easy to test in memory.
 
 ---
 
