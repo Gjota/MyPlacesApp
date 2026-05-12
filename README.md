@@ -1,152 +1,98 @@
-# MyPlacesApp — Personal Places Manager for Android
+# MyPlacesApp
 
-An Android application that allows users to manage a personal list of locations: save, edit, filter, and visualize them on an interactive map. Developed as a final project for the *Event-Driven Programming* course at Universidad Alfonso X el Sabio (UAX).
+Android app for keeping a personal list of places: somewhere to mark spots you want to remember, with a title, a short description, and a position on the map. Built as the final project for the **Event-Driven Programming** course at UAX (Grado en Ingeniería Informática).
 
----
+It's a course project. I treated the design and performance decisions as if it weren't, and this README focuses on those rather than on listing features.
 
-## Overview
+## What it does
 
-MyPlacesApp lets users build their own collection of meaningful places — restaurants, spots, hidden gems — enriched with custom titles, descriptions, and map coordinates. Every location is persisted locally and can be explored in detail or on a full interactive map.
+- Drop a marker on a Google Map, give it a title and description, and save it.
+- Edit or delete saved places from the list or from their detail view.
+- Mark a place as favourite. The state is written immediately, separately from the "save changes" action.
+- Filter the list by favourites only, alphabetically, or both at once. Filter state survives app restarts.
+- Trigger a mock data loader that imports dummy entries on a background thread with a visible progress bar.
+- Schedule a local notification as a reminder.
 
-The app is fully bilingual (🇪🇸 Spanish / 🇬🇧 English) and adapts to the device locale automatically.
+UI strings are in Spanish and English, switched by the device locale.
 
----
+## Stack
 
-## Features
+- Java, Android SDK, min API 26
+- MVVM with ViewModel + LiveData, and a Repository layer for data access
+- Activities and Fragments for the UI, RecyclerView with a custom adapter for the list
+- Room for local persistence
+- SharedPreferences (wrapped in a `PrefsManager` helper) for filter state
+- Google Maps SDK for Android
+- FusedLocationProvider for current location
+- `ExecutorService` + `Handler` for the background loader and posting results back to the main thread
 
-### Location Management
-- **Create** new locations by tapping on an interactive Google Map
-- **Edit** title, description, and map coordinates from the detail view
-- **Delete** locations with a confirmation dialog (from list or detail view)
-- **Mark as favourite** with persistent state (yellow star indicator)
+## Design decisions worth mentioning
 
-### List & Filtering
-- Filter locations by **favourites only**
-- **Alphabetical sorting**
-- Combine both filters simultaneously
-- Filter preferences persist across app restarts via `SharedPreferences`
+A few choices that aren't obvious from the code alone:
 
-### Map Integration (Google Maps SDK)
-- Tap-to-select with a **temporary blue marker** and a **confirmed red marker**
-- Smooth camera animation on location selection
-- "My Location" button with runtime permission handling
-- Available on both the Create and Detail screens
+**Two-step marker placement.** When you tap the map, you first see a temporary blue marker. Nothing is saved until you confirm, which turns it red. The reason: misclicks on a phone are common, and committing a misplaced marker to the database is annoying to undo.
 
-### Additional Functionality
-- **Mock data loader** — simulates async data import via a background thread with a progress bar
-- **Push notification** scheduling with runtime permission handling
-- **Last update** timestamp displayed in device locale format
-- **Android Profiler analysis** — documented CPU/RAM behaviour including the Maps rendering spike
+**Save button is disabled until valid.** No location, no title, no save. Cleaner than letting people hit "save" and surfacing a validation error after the fact.
 
----
+**Favourite toggle writes immediately.** Tapping the star persists on the spot, independent of any "save changes" button. Marking a favourite feels like a small action; users don't expect to have to confirm it.
 
-## Architecture & Technical Decisions
+**Filter state persists across restarts.** If you closed the app with "favourites only + alphabetical" active, that's what you see when you open it next. Stored in SharedPreferences.
 
-| Layer | Technology |
-|---|---|
-| Language | Java |
-| UI | Activities + Fragments |
-| Local persistence | Room (SQLite ORM) |
-| User preferences | SharedPreferences |
-| Maps | Google Maps SDK for Android |
-| Location | Google Location Services (FusedLocationProvider) |
-| Background work | Java Thread (non-blocking mock loader) |
-| Build system | Gradle |
+## Performance notes from the Profiler
 
-### Key Design Decisions
+I ran the app through Android Profiler during a typical session: opening the list, opening detail views, scrolling, opening the map. The clearest finding was a CPU and RAM spike every time `DetailActivity` opens, caused by the Google Maps SDK initialising and the renderer loading.
 
-**Validation-first UX** — The save button is disabled until both a map location and a non-empty title are confirmed. Users can never accidentally persist an incomplete entry.
+What I did about it: the map loads asynchronously so the rest of the detail screen doesn't block. When the user taps "Show map" it's already there, no perceived latency.
 
-**Explicit location confirmation** — A two-step marker flow (temporary blue → confirmed red) prevents accidental saves from misclicks on the map.
+What I deliberately didn't do: lazy-load the map only when the user actually expands it. That would save memory on devices where the user never opens the map, but it would add a noticeable delay the first time they do. I traded memory for perceived performance. On a low-end device under repeated open/close cycles this trade-off could bite.
 
-**Favourite state persistence** — Toggling a favourite updates the database immediately, independently of the "Save Changes" action, giving users instant and reliable feedback.
+If I were to keep working on this, that's the first thing I'd revisit, probably by switching to Maps Lite Mode for the preview and only spinning up the full SDK on explicit interaction.
 
-**Non-blocking data import** — The mock data loader runs on a secondary thread to keep the main UI thread free, demonstrated with a progress bar simulation.
-
-**Filter state persistence** — Active filters survive app restarts, respecting the user's last preferences via SharedPreferences.
-
----
-
-## Performance Analysis
-
-The app was profiled with **Android Profiler** during a typical usage session including list operations and detail view navigation.
-
-**Finding:** Opening `DetailActivity` triggers a CPU and RAM spike caused by Google Maps SDK initialisation and the map rendering engine loading.
-
-**Mitigation applied:** Map-related operations are decoupled from the main thread to avoid UI blocking. The map is loaded asynchronously so that when the user taps "Show Map", it renders instantly without perceived latency.
-
-**Known trade-off:** The map loads regardless of whether the user expands it. This is a conscious UX choice (zero-latency expand) with a documented memory cost. A potential optimisation — switching to Maps Lite Mode or lazy loading — is noted for future iterations.
-
-**Risk on low-end devices:** Repeatedly opening and closing map activities without proper lifecycle management could cause slowdowns. Lifecycle methods are handled to mitigate this.
-
----
-
-## Project Structure
+## Project layout
 
 ```
-app/
-└── src/main/
-    ├── java/uax/guillermo/sanchez/perez/myplacesapp/
-    │   ├── data/           # Room database, DAO, entities
-    │   ├── ui/             # Activities and Fragments
-    │   └── utils/          # Helpers and utilities
-    └── res/
-        ├── layout/         # XML layouts
-        ├── values/         # Strings (ES/EN), colours, styles
-        └── drawable/       # Icons and assets
+app/src/main/
+├── java/uax/guillermo/sanchez/perez/myplacesapp/
+│   ├── data/         Room database and DAO
+│   ├── model/        Place entity
+│   ├── repository/   Repository layer (data access)
+│   ├── ui/
+│   │   ├── activities/   MainActivity, CreatePlaceActivity, DetailActivity
+│   │   ├── adapters/     PlaceAdapter (RecyclerView)
+│   │   └── fragments/    PlaceDeleteFragment
+│   ├── utils/        PrefsManager (SharedPreferences wrapper)
+│   └── viewmodel/    PlaceViewModel
+└── res/
+    ├── drawable/   Icons and assets
+    ├── layout/     XML layouts
+    ├── menu/       Menu XML
+    └── values/     Strings (ES/EN), colours, styles
 ```
 
----
+## Running it
 
-## Getting Started
+You'll need Android Studio (Hedgehog or later) and a Google Maps API key.
 
-### Prerequisites
-- Android Studio Hedgehog or later
-- Android SDK 26+
-- A valid **Google Maps API Key**
-
-### Setup
-
-1. Clone the repository
-   ```bash
-   git clone https://github.com/Gjota/MyPlacesApp.git
+1. Clone the repo.
+2. Add your Maps key to `local.properties`:
    ```
-
-2. Add your Google Maps API key in `local.properties` or directly in `AndroidManifest.xml`:
-   ```xml
-   <meta-data
-       android:name="com.google.android.geo.API_KEY"
-       android:value="YOUR_API_KEY_HERE"/>
+   MAPS_API_KEY=your_key_here
    ```
-
-3. Open the project in Android Studio and run on an emulator or physical device (API 26+)
-
----
+   It's read by Gradle and injected into the manifest as `${mapsApiKey}`, so the key itself never gets committed.
+3. Open in Android Studio and run on an emulator or device on API 26 or higher.
 
 ## Permissions
 
-| Permission | Purpose |
-|---|---|
-| `ACCESS_FINE_LOCATION` | Show user's current position on map |
-| `ACCESS_COARSE_LOCATION` | Fallback location accuracy |
-| `POST_NOTIFICATIONS` | Schedule local reminders |
+- `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` for the "my location" button on the map.
+- `POST_NOTIFICATIONS` for the reminder feature.
 
-All permissions are requested at runtime following Android best practices.
+All requested at runtime.
 
----
+## What I'd change if I rebuilt it today
 
-## Potential Improvements
-
-- Lazy map loading (only initialise Maps SDK when the user expands the map view)
-- Evaluate Maps Lite Mode for lower memory footprint on detail screens
-- Cloud sync / export to JSON or GPX
-- Category tagging for locations
-- Search by title
+- **Migrate to Kotlin.** I used Java because it's the language I learned the fundamentals with and what the course expected. Kotlin is the de facto standard for Android today — Google has been Kotlin-first since 2019, new libraries document Kotlin examples first, and most Android job listings ask for it explicitly. For a project meant to evolve, Java is increasingly the wrong default.
+- **Add real unit tests.** The project currently only has the `ExampleUnitTest` and `ExampleInstrumentedTest` files that Android Studio generates by default — placeholders, not actual tests. The natural places to start would be the DAO and the filter logic in the repository, both of which are well isolated and easy to test in memory.
 
 ---
 
-## Author
-
-**Guillermo Sánchez Pérez**
-Grado en Ingeniería Informática — Universidad Alfonso X el Sabio (UAX)
-[LinkedIn](https://www.linkedin.com/in/guillermo-sánchez-pérez-011709170) · [GitHub](https://github.com/Gjota)
+Guillermo Sánchez Pérez · [LinkedIn](https://www.linkedin.com/in/guillermo-sánchez-pérez-011709170) · [GitHub](https://github.com/Gjota)
